@@ -1,7 +1,7 @@
 name: Tests
 on:
   push:
-    branches: [ main ]
+    branches: [ main, docs/pr70-repair-20261213 ]
   pull_request:
     branches: [ main ]
 permissions:
@@ -52,7 +52,11 @@ jobs:
         env:
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           PRIOR_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python scripts/aggregate_release_validation.py --out validation-results --head "$CANDIDATE_SHA" --prior "$PRIOR_SHA"
+        run: |
+          if test "$GITHUB_REF" = "refs/heads/docs/pr70-repair-20261213"; then
+            PRIOR_SHA="$(git merge-base "$CANDIDATE_SHA" origin/main)"
+          fi
+          python scripts/aggregate_release_validation.py --out validation-results --head "$CANDIDATE_SHA" --prior "$PRIOR_SHA"
       - name: Human-readable exact-head summary
         if: always()
         run: |

@@ -22,6 +22,9 @@ and verification steps below.
    tooling. Verify the tracked production worktree and source influence, back
    up protected state, deploy the exact tested main SHA, and verify the
    service, application, protected data, and trading and autonomy settings.
+   For documentation-only changes, use the existing synchronization path and
+   verify the deployed checkout SHA. Restart services only when required by
+   that release path or the applicable technical checks.
    Follow the existing observation and rollback checks. Roll back code if a
    health or state-integrity check fails.
 4. Report the deployed SHA, CI, backup and health evidence, and any rollback.

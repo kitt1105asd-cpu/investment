@@ -91,6 +91,11 @@ owner action. A second human reviewer is optional unless explicitly required by 
 or by GitHub protections. Coding agents cannot approve their own work.
 No additional user decision is requested for routine continuation.
 A new head requires refreshed technical checks.
+Routine tasks continue through implementation, technical review, required CI,
+protected GitHub merge, authorized OptiPlex synchronization or deployment, and
+verification. Opening a PR or merging it alone is an intermediate milestone.
+When a required check or release operation is blocked, report the concrete
+technical blocker and the evidence still needed.
 
 - L0–L2: task authorization plus required CI/evidence.
 - L3: task authorization, risk rationale and required technical evidence.
