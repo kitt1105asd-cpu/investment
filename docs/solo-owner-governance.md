@@ -2,19 +2,14 @@
 
 An explicit owner task authorizes routine implementation, testing, merge, and
 deployment within its scope. Carry that authorization through the release. The
-owner does not need to repeat it after CI, after merge, or before deployment.
-
-The owner has explicitly opted out of all per-PR review ceremonies. Do not ask
-them to review a routine PR, click Merge, repeat Go/No-Go, or initiate a separate
-OptiPlex release. "Ready for review" or "awaiting owner review" is not a final
-result for an authorized task. Internal technical review, required CI, GitHub
-protections and safety checks still apply. When tools can perform the operation,
-continue directly to merge, production sync/deployment and verification. If an
-actual technical check fails or deployment access is unavailable, report that
-specific unresolved blocker; do not disguise it as missing owner approval.
-Do not create another release integration, gate, or review infrastructure.
+coding agent can carry out the merge and deployment without an owner handoff.
 
 ## Routine release
+
+User-requested dashboard presentation fixes can use the [direct UI workflow](../AGENTS.md#direct-ui-fixes).
+Review the diff and run focused tests before a fast-forward push to main.
+Wait for required CI on the resulting main commit, then follow the deployment
+and verification steps below.
 
 1. Review the complete diff, verify the exact PR head, and confirm that its
    required CI and domain checks pass. Merge through the existing protected PR
@@ -25,14 +20,14 @@ Do not create another release integration, gate, or review infrastructure.
 3. Use the installed release tooling. For an explicitly authorized manual
    OptiPlex release, use the existing SSH access and source synchronization
    tooling. Verify the tracked production worktree and source influence, back
-   up protected state, deploy the exact tested merge SHA, and verify the
+   up protected state, deploy the exact tested main SHA, and verify the
    service, application, protected data, and trading and autonomy settings.
+   For documentation-only changes, use the existing synchronization path and
+   verify the deployed checkout SHA. Restart services only when required by
+   that release path or the applicable technical checks.
    Follow the existing observation and rollback checks. Roll back code if a
    health or state-integrity check fails.
 4. Report the deployed SHA, CI, backup and health evidence, and any rollback.
-   Completing GitHub merge alone does not complete the task. For documentation-only
-   changes, sync the merged commit to OptiPlex without an unnecessary service
-   restart; verify its checkout SHA. No second owner interaction is required.
 
 The manual release uses the initiating task authorization. It does not require
 a second owner decision or an approval object from the optional automated
